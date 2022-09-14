@@ -26,6 +26,10 @@ const user = mongoose.Schema({
         type: Number,
         required: true
     },
+    token: {
+        type: String,
+        default: ''
+    },
 
 
 });

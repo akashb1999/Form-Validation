@@ -1,8 +1,42 @@
 const User = require('../model/userModel');
 const bcryptjs = require('bcryptjs');
 const config = require('../config/config')
-const jwt = require('jsonwebtoken')
+const jwt = require('jsonwebtoken');
+const nodemailer=require('nodemailer');
+const randomstring=require('randomstring')
 
+//reset password mail
+const resetPasswordMail=async(name,email,token)=>{
+    try{
+        const transPorter=nodemailer.createTransport({
+            host:'smtp.gmail.com',
+            port:587,
+            requireTLS:true,
+            auth:{
+                user:config.email,
+                pass:config.password
+            }
+        });
+
+        const mailOption={
+            from:config.email,
+            to:email,
+            subject:"for reset password",
+            html:'<p> Hi..'+name+',</p> plz copy the link and <a href="http://localhost:5000/api/reset-password?token='+token+'">reset your password</a> '
+        }
+
+        transPorter.sendMail(mailOption,function(err,info){
+            if(err){
+                console.log(err);
+            } else{
+                console.log("mail send",info.response);
+            }
+        })
+
+    } catch(error){
+        res.status(400).send({success:false,msg:error.message})
+    }
+}
 
 //token create
 const createToken = async (id) => {
@@ -138,32 +172,61 @@ const test = (req, res) => {
 }
 
 //update password
-const update_password=async(req,res)=>{
-    try{
-        const user_id=req.body.user_id;
-        const password=req.body.password;
+const update_password = async (req, res) => {
+    try {
+        const user_id = req.body.user_id;
+        const password = req.body.password;
 
         //check userid exist ir not
-       const data=await User.findOne({_id:user_id});
-       if(data){
-        const newPassword=await securePassword(password);
-       const userData= await User.findByIdAndUpdate({_id:user_id},{$set:{
-            password:newPassword
-        }})
+        const data = await User.findOne({ _id: user_id });
+        if (data) {
+            const newPassword = await securePassword(password);
+            const userData = await User.findByIdAndUpdate({ _id: user_id }, {
+                $set: {
+                    password: newPassword
+                }
+            })
 
-        res.status(201).send({success:true,"msg":"your password hasbeen updated"});
-       }else{
-        res.status(400).send({succses:false,"msg":"user id Not found"})
-       }
+            res.status(201).send({ success: true, "msg": "your password hasbeen updated" });
+        } else {
+            res.status(400).send({ succses: false, "msg": "user id Not found" })
+        }
 
-    }catch(error){
-        res.status(400).send(error,message)
+    } catch (error) {
+        res.status(400).send(error, message)
     }
+}
+
+//forget password
+const forget_password=async(req,res)=>{
+    try{
+        const email=req.body.email
+       const userData=await User.findOne({email:email});
+       if(userData){
+       const randomString= randomstring.generate();
+      const data=await User.updateOne({email:email},{$set:{token:randomString}});
+      resetPasswordMail(userData.name,userData.email,randomString)
+      
+      res.status(200).send({success:true,msg:"please check your email"})
+
+       }
+       else{
+        res.ststus(400).send({success:true,msg:"email not exixt"
+        })
+
+       }
+        
+    } catch(error){
+        res.ststus(400).send({success:false,msg:error.message
+        })
+    }
+
 }
 
 module.exports = {
     register_user,
     user_login,
     test,
-    update_password
+    update_password,
+    forget_password
 }

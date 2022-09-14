@@ -42,4 +42,7 @@ user_route.get('/test', auth, user_controller.test);
 //update password route
 user_route.post('/update-password', auth, user_controller.update_password);
 
+//forget password route
+user_route.post('/forget-password',user_controller.forget_password);
+
 module.exports = user_route;
