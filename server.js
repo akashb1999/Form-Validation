@@ -1,9 +1,15 @@
 const express =  require('express')
 const mongoose =  require('mongoose')
-
+const cros =require('cros');
+const body_parser = require('body-parser')
 const app = express()
 
 
+//use body parser for get data from form body
+app.use(express.json({ limit: "30mb", extended: true }))
+app.use(express.urlencoded({ limit: "30mb", extended: true }))
+
+app.use(cors())
 const userRoute=require('./route/userRoute');
 app.use('/api',userRoute);
 
@@ -30,7 +36,7 @@ mongoose.connect(dbcon, { useNewUrlParser: true, useUnifiedTopology: true })
         console.log(error);
     })
 
-  // https://nodejsrestapi-app.herokuapp.com/
+  // https://backendapinodejsraju.herokuapp.com/api/register
 
 
   
