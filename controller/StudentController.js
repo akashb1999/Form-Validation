@@ -2,7 +2,7 @@ const express = require('express');
 const Student = require('../model/Student');
 
 
-
+//add student
 const store = async (req, res) => {
     if (!req.body.email && !req.body.name && !req.body.phone && !req.body.address && !req.body.city && !req.body.class) {
         res.status(400).send({ message: "filed all the input filed" });
@@ -24,6 +24,7 @@ const store = async (req, res) => {
     });
 }
 
+//get all student
 const allstudent = async (req, res) => {
 
     try {
@@ -34,6 +35,7 @@ const allstudent = async (req, res) => {
     }
 }
 
+//delete student
 const destroy = async (req, res) => {
     await Student.findByIdAndRemove(req.params.id).then(data => {
         if (!data) {
@@ -52,6 +54,7 @@ const destroy = async (req, res) => {
     });
 }
 
+//edit student
 const edit = async (req, res) => {
     try {
         const studentOne = await Student.findById(req.params.id);
@@ -61,6 +64,7 @@ const edit = async (req, res) => {
     }
 }
 
+//update student
 const update = async (req, res) => {
     if (!req.body) {
         res.status(400).send({

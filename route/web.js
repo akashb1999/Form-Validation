@@ -9,13 +9,6 @@ Route.use(bodyParser.urlencoded({ extended: true }));
 
 const StudentController = require('../controller/StudentController');
 
-
-// router.get('/', UserController.findAll);
-// router.get('/:id', UserController.findOne);
-// router.post('/', UserController.create);
-// router.patch('/:id', UserController.update);
-// router.delete('/:id', UserController.destroy);
-
 Route.post('/student', StudentController.store);
 Route.get('/allstudent', StudentController.allstudent);
 Route.get('/edit/:id', StudentController.edit);
