@@ -223,10 +223,14 @@ const forget_password=async(req,res)=>{
 
 }
 
+const home = (req, res) => {
+    res.send("hello world")
+}
 module.exports = {
     register_user,
     user_login,
     test,
     update_password,
-    forget_password
+    forget_password,
+    home
 }

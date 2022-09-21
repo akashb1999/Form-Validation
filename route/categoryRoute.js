@@ -13,8 +13,4 @@ const catagoryController = require('../controller/categoryController')
 category_route.post('/add-category', auth, catagoryController.add_Category);
 
 
-
-
-
-
 module.exports = category_route
