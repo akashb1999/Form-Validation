@@ -45,6 +45,6 @@ user_route.post('/update-password', auth, user_controller.update_password);
 //forget password route
 user_route.post('/forget-password',user_controller.forget_password);
 
-user_route.post('/', user_controller.home);
+user_route.get('/home', user_controller.home);
 
 module.exports = user_route;

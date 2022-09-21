@@ -145,17 +145,6 @@ const user_login = async (req, res) => {
         if (user && (await bcryptjs.compare(password, user.password))) {
             // Create token
             const tokendata = await createToken(user._id)
-            //   const token = jwt.sign(
-            //     { user_id: user._id, email },
-            //     config.secret_jwt,
-            //     {
-            //       expiresIn: "2h",
-            //     }
-            //   );
-
-            // save user token
-            //const tokendata=user.token;
-
             // user
             res.status(200).json({ "user": user, "token": tokendata });
         }
@@ -224,7 +213,7 @@ const forget_password=async(req,res)=>{
 }
 
 const home = (req, res) => {
-    res.send("hello world")
+    res.write("hello world")
 }
 module.exports = {
     register_user,

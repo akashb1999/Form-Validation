@@ -1,13 +1,15 @@
 const express =  require('express')
 const mongoose =  require('mongoose')
-const cros =require('cros');
+const cors=require('cors')
 const body_parser = require('body-parser')
 const app = express()
 
 
 //use body parser for get data from form body
-app.use(express.json({ limit: "30mb", extended: true }))
-app.use(express.urlencoded({ limit: "30mb", extended: true }))
+// app.use(express.json({ limit: "30mb", extended: true }))
+// app.use(express.urlencoded({ limit: "30mb", extended: true }))
+app.use(body_parser.json());
+app.use(body_parser.urlencoded({ extended: true }));
 
 app.use(cors())
 const userRoute=require('./route/userRoute');
@@ -20,6 +22,10 @@ app.use('/api',StoreRoute);
 //category route
 const CategoryRoute=require('./route/categoryRoute');
 app.use('/api',CategoryRoute);
+
+//Student
+const StudentRoute=require('./route/web');
+app.use('/api',StudentRoute);
 
 
 //connect mongodb
