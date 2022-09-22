@@ -1,7 +1,5 @@
 const express = require('express');
 const Student = require('../model/Student');
-
-
 //add student
 const store = async (req, res) => {
     if (!req.body.email && !req.body.name && !req.body.phone && !req.body.address && !req.body.city && !req.body.class) {
@@ -71,9 +69,7 @@ const update = async (req, res) => {
             message: "Data to update can not be empty!"
         });
     }
-
     const id = req.params.id;
-
     await Student.findByIdAndUpdate(id, req.body, { useFindAndModify: false }).then(data => {
         if (!data) {
             res.status(404).send({
