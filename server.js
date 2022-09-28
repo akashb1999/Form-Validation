@@ -25,6 +25,9 @@ app.use('/api',CategoryRoute);
 //subcategory
 const Subcategory=require('./route/subCategoryRoute');
 app.use('/api',Subcategory);
+//product route
+const ProductRoute=require('./route/productRoute');
+app.use(ProductRoute);
 
 //Student
 const StudentRoute=require('./route/web');
