@@ -16,7 +16,7 @@ const user = mongoose.Schema({
     },
     image: {
         type: String,
-        required: true
+        required: false
     },
     mobile: {
         type: String,
@@ -24,7 +24,7 @@ const user = mongoose.Schema({
     },
     type: {
         type: Number,
-        required: true
+        default: '1'
     },
     token: {
         type: String,

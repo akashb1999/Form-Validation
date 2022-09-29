@@ -1,6 +1,7 @@
 const express = require('express');
-const user_route = express();
+const user_route = express.Router();
 const body_parser = require('body-parser')
+
 
 //use body parser for get data from form body
 user_route.use(body_parser.json());
@@ -21,7 +22,7 @@ const storage = multer.diskStorage({
         })
     },
     filename: function (req, file, cb) {
-        const name = Date.now() + '_' + file.originalname
+        const name = Date.now() + '_' + path.extname(file.originalname) 
         cb(null, name, function (error1, success1) {
             if (error1) throw error1
         })
