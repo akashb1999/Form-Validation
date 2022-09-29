@@ -46,7 +46,8 @@ const createToken = async (id) => {
         return token;
 
     } catch (error) {
-        res.status(400).send(error.message);
+        // res.status(400).send(error.message);
+        console.log(error);
     }
 }
 
@@ -57,11 +58,12 @@ const securePassword = async (password) => {
         const passwordHash = await bcryptjs.hash(password, 10);
         return passwordHash;
     } catch (error) {
-        res.status(400).send(error.message);
+        // res.status(400).send(error.message);
+        console.log(error);
     }
 }
 
-const register_user = async (req, res) => {
+const register_user = async (req,res) => {
     try {
 
         const setpassword = await securePassword(req.body.password)
