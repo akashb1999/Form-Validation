@@ -1,7 +1,7 @@
 
 
 const dahboard=(req,res)=>{
-    res.render('index');
+    res.render('admin/index');
 }
 
 
