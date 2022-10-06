@@ -214,8 +214,15 @@ const forget_password=async(req,res)=>{
 
 }
 
-const home = (req, res) => {
-    res.write("hello world")
+const home = async(req, res) => {
+   
+    try{
+       const AllUser=await User.find();
+        res.status(200).send({success:true,data:AllUser});
+    }catch(error){
+        res.status(400).send({success:false,msg:message.error});
+    }
+    
 }
 module.exports = {
     register_user,

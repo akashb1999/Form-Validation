@@ -2,6 +2,7 @@ const express =  require('express')
 const mongoose =  require('mongoose')
 const cors=require('cors')
 const body_parser = require('body-parser')
+const ejs=require('ejs')
 const app = express()
 
 
@@ -10,6 +11,9 @@ const app = express()
 // app.use(express.urlencoded({ limit: "30mb", extended: true }))
 app.use(body_parser.json());
 app.use(body_parser.urlencoded({ extended: true }));
+
+app.set('view engine','ejs')
+app.set('viwes','views')
 
 app.use(cors())
 const userRoute=require('./route/userRoute');
@@ -33,8 +37,16 @@ app.use(ProductRoute);
 const StudentRoute=require('./route/web');
 app.use('/api',StudentRoute);
 
+//feedback
+const FeedbackRoute=require('./route/feedbackRoute');
+app.use(FeedbackRoute);
 
-//connect mongodb
+
+//admin Route
+
+const AdminRoute=require('./route/admin/HomeRoute')
+app.use('/admin',AdminRoute)
+ //connect mongodb
 const dbcon = "mongodb+srv://restApiNode:IW34FcUUrSGXSPDc@cluster0.ltpgr8s.mongodb.net/RestApi"
 const port = process.env.PORT || 2000;
 
