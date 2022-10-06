@@ -3,6 +3,7 @@ const mongoose =  require('mongoose')
 const cors=require('cors')
 const body_parser = require('body-parser')
 const ejs=require('ejs')
+const path=require('path')
 const app = express()
 
 
@@ -14,7 +15,7 @@ app.use(body_parser.urlencoded({ extended: true }));
 
 app.set('view engine','ejs')
 app.set('viwes','views')
-
+app.use(express.static(path.join(__dirname, 'public'))) 
 app.use(cors())
 const userRoute=require('./route/userRoute');
 app.use('/api',userRoute);
