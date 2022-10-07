@@ -2,21 +2,35 @@ const express =  require('express')
 const mongoose =  require('mongoose')
 const cors=require('cors')
 const body_parser = require('body-parser')
-const ejs=require('ejs')
-const path=require('path')
+const ejs=require('ejs');
+const path = require('path');
+const flash=require('connect-flash');
+const session =require('express-session');
+
 const app = express()
 
 
 //use body parser for get data from form body
 // app.use(express.json({ limit: "30mb", extended: true }))
 // app.use(express.urlencoded({ limit: "30mb", extended: true }))
+app.use(session({
+    secret:'secrect',
+    cookie:{maxAge:600000},
+    resave:false,
+    saveUninitialized:false
+}));
+app.use(flash());
+
 app.use(body_parser.json());
 app.use(body_parser.urlencoded({ extended: true }));
 
-app.set('view engine','ejs')
-app.set('viwes','views')
-app.use(express.static(path.join(__dirname, 'public'))) 
-app.use(cors())
+app.set('view engine','ejs');
+app.set('viwes','views');
+app.use(express.static(path.join(__dirname, 'public'))); 
+app.use(cors());
+
+
+
 const userRoute=require('./route/userRoute');
 app.use('/api',userRoute);
 
@@ -45,8 +59,8 @@ app.use(FeedbackRoute);
 
 //admin Route
 
-const AdminRoute=require('./route/admin/HomeRoute')
-app.use('/admin',AdminRoute)
+const AdminRoute=require('./route/admin/HomeRoute');
+app.use('/admin',AdminRoute);
  //connect mongodb
 const dbcon = "mongodb+srv://restApiNode:IW34FcUUrSGXSPDc@cluster0.ltpgr8s.mongodb.net/RestApi"
 const port = process.env.PORT || 2000;

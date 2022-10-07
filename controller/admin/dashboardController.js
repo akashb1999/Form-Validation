@@ -1,36 +1,88 @@
-const express=require('express')
-const CategoryModel=require('../../model/admin/category')
+const express = require('express');
+const flash = require('connect-flash')
+const path=require('path')
+const CategoryModel = require('../../model/admin/category');
+const BlogModel = require('../../model/admin/post');
 
-const dahboard=(req,res)=>{
+const dahboard = (req, res) => {
     res.render('admin/index');
 }
-const category=(req,res)=>{
-    CategoryModel.find((error,data)=>{
-        if(!error){
-            res.render('admin/category',{
-                           displaydata:data
-                         }) 
+
+const category = (req, res) => {
+    CategoryModel.find((error, data) => {
+        if (!error) {
+            res.render('admin/category', {
+                message:req.flash('message'),
+                error:req.flash('error'),
+                displaydata: data
+            })
         }
-
     })
+}
+
+
+const category_post = (req, res) => {
+    //console.log(req.body)
+    const Category= new CategoryModel({
+        category: req.body.category,   
+    })
+    Category.save().then((result)=>{
+         console.log(result,"category save successfully");
+         req.flash('message','Added category blog Successfully');
+        res.redirect('/admin/category');
+    }).catch((err)=>{
+        console.log(err,"product not saved")
+        req.flash('error','you can not sent blank data')
+        res.redirect('/admin/category');
+    });
+}
+
+
+const blog = (req, res) => {
+    BlogModel.find((error, data) => {
+        if (!error) {
+            res.render('admin/blog', {
+                displaydata: data
+            });
+        }
+    });
+}
+
+const blog_add = (req, res) => {
+    CategoryModel.find((err, data) => {
+        //console.log(data);
+        if (!err) {
+            res.render('admin/add_blog', {
+                displaydata: data
+            });
+        }
+    })
+}
+
+const blog_create = (req, res) => {
+    const title = req.body.title.trim()
+    const slug = title.replace(/\s+/g, '-').toLowerCase()
    
-}
-const category_add=(req,res)=>{
-    res.render('admin/add_category');
-}
-const category_post=async(req,res)=>{
-   //console.log(req.body);
-   const category = await new CategoryModel({
-    category: req.body.category
-})
-category.save();
-res.redirect('/admin/category');
+    const Post= new BlogModel({
+        title: req.body.title,
+        post: req.body.post,
+        slug: slug
+    })
+    Post.save().then((result)=>{
+        console.log(result,"Post save successfully")
+        res.redirect('/admin/blog')
+    }).catch((err)=>{
+        console.log(err,"post not saved")
+    })
 
 }
 
-module.exports=({
+
+module.exports = ({
     dahboard,
     category,
-    category_add,
     category_post,
+    blog,
+    blog_add,
+    blog_create
 })

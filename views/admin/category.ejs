@@ -4,6 +4,11 @@
             <!-- Page Content  -->
             <div id="content" class="p-4 p-md-5 pt-5">
                 <h2 class="mb-4">Category | Blog</h2>
+                <% if (message.length>0) {%> 
+                    <div class="alert alert-success">
+                      <%= message %>
+                    </div>  
+                    <% } %>  
                 <div class="row">
                     <div class="col col-md-6">
                         <table class="table">
@@ -34,6 +39,11 @@
                     </div>
                     <div class="col col-md-6">
                         <div class="card">
+                            <% if (error.length>0) {%> 
+                                <div class="alert alert-danger">
+                                  <%= error %>
+                                </div>  
+                                <% } %>  
                             <div class="card-header">Add Category</div>
                             <div class="card-body">
                                 <form method='post' action="/admin/category/post">
