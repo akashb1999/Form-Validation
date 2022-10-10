@@ -55,7 +55,9 @@ app.use('/api',StudentRoute);
 //feedback
 const FeedbackRoute=require('./route/feedbackRoute');
 app.use(FeedbackRoute);
-
+//Blog api
+const ApiRoute=require('./route/admin/apiblog');
+app.use('/api',ApiRoute);
 
 //admin Route
 

@@ -1,0 +1,16 @@
+const express=require('express');
+const ApiRoute=express.Router();
+const ApiBlogControlller=require('../../controller/apiblog')
+const bodyParser = require('body-parser')
+
+//use body parser for get data from form body
+ApiRoute.use(bodyParser.json());
+ApiRoute.use(bodyParser.urlencoded({ extended: true }));
+
+
+
+ApiRoute.get('/allBlog',ApiBlogControlller.allBlog);
+
+
+
+module.exports=ApiRoute;
