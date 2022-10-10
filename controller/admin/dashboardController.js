@@ -32,7 +32,7 @@ const category_post = (req, res) => {
         res.redirect('/admin/category');
     }).catch((err)=>{
         console.log(err,"product not saved")
-        req.flash('error','you can not sent blank data')
+        req.flash('error','you can not sent empty data')
         res.redirect('/admin/category');
     });
 }
@@ -42,6 +42,8 @@ const blog = (req, res) => {
     BlogModel.find((error, data) => {
         if (!error) {
             res.render('admin/blog', {
+                message:req.flash('message'),
+                error:req.flash('error'),
                 displaydata: data
             });
         }
@@ -53,6 +55,7 @@ const blog_add = (req, res) => {
         //console.log(data);
         if (!err) {
             res.render('admin/add_blog', {
+                error:req.flash('error'),
                 displaydata: data
             });
         }
@@ -60,19 +63,30 @@ const blog_add = (req, res) => {
 }
 
 const blog_create = (req, res) => {
-    const title = req.body.title.trim()
-    const slug = title.replace(/\s+/g, '-').toLowerCase()
-   
-    const Post= new BlogModel({
-        title: req.body.title,
-        post: req.body.post,
-        slug: slug
-    })
-    Post.save().then((result)=>{
-        console.log(result,"Post save successfully")
-        res.redirect('/admin/blog')
-    }).catch((err)=>{
-        console.log(err,"post not saved")
+    BlogModel.findOne({
+        slug: req.body.title.trim().replace(/[&\/\\#, +()$~%.'":*?<>{}]/g, '_').toLowerCase()
+    }).exec((err, data) => {
+        if (data) {
+            req.flash("error", "Post Title Already Exists");
+            res.redirect("/admin/blog/add");
+        } else {
+            BlogModel({
+                title: req.body.title,
+                postText: req.body.post,
+                image: req.file.filename,
+                slug: req.body.title.trim().replace(/[&\/\\#, +()$~%.'":*?<>{}]/g, "_").toLowerCase(),
+                category:req.body.category,
+            }).save().then(result => {
+                console.log("Post Added...");
+                req.flash("message", "Blog Post Added successfully");
+                req.flash("error", "Something Went Wrong!!!");
+                res.redirect("/admin/blog");
+            }).catch(err => {
+                req.flash("message", "Something Went Wrong!!!");
+                req.flash("error", "Something Went Wrong!!!");
+                res.redirect("/admin/blog");
+            })
+        }
     })
 
 }
