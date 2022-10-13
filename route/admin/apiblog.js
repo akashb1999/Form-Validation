@@ -10,6 +10,7 @@ ApiRoute.use(bodyParser.urlencoded({ extended: true }));
 
 
 ApiRoute.get('/allBlog',ApiBlogControlller.allBlog);
+ApiRoute.get('/category/:_id',ApiBlogControlller.category)
 
 
 

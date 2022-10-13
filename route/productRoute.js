@@ -35,6 +35,8 @@ const ProductController=require('../controller/ProductController');
 const auth = require('../middleware/auth')
 
 Product_Route.post('/add-product',upload.array('image'),auth,ProductController.storeProduct);
+//grt product
+Product_Route.get('/get-product',auth,ProductController.getProduct);
 
 
 module.exports=Product_Route;

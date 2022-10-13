@@ -42,7 +42,19 @@ try{
 
 }
 
+//get store
+
+const get_Store=async(id)=>{
+    try{
+      const store=await  Store.findOne({_id:id});
+      return store;
+
+    }catch(error){
+        res.status(400).send(error.message)
+    }
+}
 
 module.exports = ({
     create_store,
+    get_Store
 })
