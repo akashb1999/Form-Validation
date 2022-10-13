@@ -51,7 +51,6 @@ const createToken = async (id) => {
     }
 }
 
-
 //for password checking method
 const securePassword = async (password) => {
     try {
@@ -92,47 +91,6 @@ const register_user = async (req,res) => {
 
 //login method
 const user_login = async (req, res) => {
-
-    // try {
-    //     const email = req.body.email;
-    //     const password = req.body.password;
-    //     const userData = await User.findOne({ email: email });
-    //     if (userData) {
-    //         const passwordMatch = await bcryptjs.compare(password, userData.password);
-    //         const tokenData=await createToken(userData._id)
-    //         if (passwordMatch) {
-    //             const userResult={
-    //                 _id:userData,
-    //                 name:userData.name,
-    //                 email:userData.email,
-    //                 password:userData.password,
-    //                 image:userData.image,
-    //                 mobile:userData.mobile,
-    //                 type:userData.type,
-    //                 token:tokenData    
-    //             }
-    //             const response={
-    //                 success:true,
-    //                 msg:"user details",
-    //                 data:userResult
-
-    //             }
-    //             res.status(200).send(response)
-    //         }
-    //         else {
-    //             res.status(200).send({ success: false, msg: "login detail incurrect dhdfhdfh" })
-    //         }
-
-    //     } else {
-    //         res.status(200).send({ success: false, msg: "login detail incurrect" })
-    //     }
-    // } catch (error) {
-    //     res.status(404).send(error.message);
-    // }
-
-
-
-
     try {
         // Get user input
         const { email, password } = req.body;
@@ -154,8 +112,6 @@ const user_login = async (req, res) => {
     } catch (err) {
         console.log(err);
     }
-
-
 }
 //check authenticated user or not
 const test = (req, res) => {
