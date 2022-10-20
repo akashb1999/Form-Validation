@@ -1,7 +1,6 @@
 const mongoose = require('mongoose');
 
 const user = mongoose.Schema({
-
     name: {
         type: String,
         required: true
@@ -30,8 +29,6 @@ const user = mongoose.Schema({
         type: String,
         default: ''
     },
-
-
 });
 
 module.exports = mongoose.model("User", user);

@@ -6,7 +6,6 @@ const User = require('../model/userModel');
 const Category_Controller = require('../controller/categoryController');
 const Store_Controller = require('../controller/StoreController')
 
-
 const storeProduct = async (req, res) => {
     try {
         var arrImage = [];
@@ -28,7 +27,6 @@ const storeProduct = async (req, res) => {
     } catch (error) {
         res.status(400).send({ success: false, msg: error.message })
     }
-
 }
 
 //get product section

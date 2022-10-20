@@ -12,6 +12,19 @@ const allBlog=async(req,res)=>{
     }
 
 }
+const blogdetail=async(req,res)=>{
+    try{
+        const dataresponse=await BlogApi.findOne({slug: req.params.slug});
+        console.log(dataresponse);
+        if(!dataresponse){
+            res.status(200).json({status:'success',data:dataresponse});
+        }else{
+            res.status(400).json({status:'failed','msg':"data not found"});
+        }
+    }catch(error){
+        console.log(error);
+    }
+}
 
 const category=async(req,res)=>{
     try{
@@ -30,4 +43,5 @@ const category=async(req,res)=>{
 module.exports=({
     allBlog,
     category,
+    blogdetail
 })

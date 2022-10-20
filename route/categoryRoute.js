@@ -11,6 +11,7 @@ const auth = require('../middleware/auth');
 const catagoryController = require('../controller/categoryController')
 
 category_route.post('/add-category', auth, catagoryController.add_Category);
+category_route.get('/get_category', catagoryController.get_category);
 
 
 module.exports = category_route

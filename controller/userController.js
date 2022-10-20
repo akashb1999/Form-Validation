@@ -2,39 +2,39 @@ const User = require('../model/userModel');
 const bcryptjs = require('bcryptjs');
 const config = require('../config/config')
 const jwt = require('jsonwebtoken');
-const nodemailer=require('nodemailer');
-const randomstring=require('randomstring')
+const nodemailer = require('nodemailer');
+const randomstring = require('randomstring')
 
 //reset password mail
-const resetPasswordMail=async(name,email,token)=>{
-    try{
-        const transPorter=nodemailer.createTransport({
-            host:'smtp.gmail.com',
-            port:587,
-            requireTLS:true,
-            auth:{
-                user:config.email,
-                pass:config.password
+const resetPasswordMail = async (name, email, token) => {
+    try {
+        const transPorter = nodemailer.createTransport({
+            host: 'smtp.gmail.com',
+            port: 587,
+            requireTLS: true,
+            auth: {
+                user: config.email,
+                pass: config.password
             }
         });
 
-        const mailOption={
-            from:config.email,
-            to:email,
-            subject:"for reset password",
-            html:'<p> Hi..'+name+',</p> plz copy the link and <a href="http://localhost:5000/api/reset-password?token='+token+'">reset your password</a> '
+        const mailOption = {
+            from: config.email,
+            to: email,
+            subject: "for reset password",
+            html: '<p> Hi..' + name + ',</p> plz copy the link and <a href="http://localhost:5000/api/reset-password?token=' + token + '">reset your password</a> '
         }
 
-        transPorter.sendMail(mailOption,function(err,info){
-            if(err){
+        transPorter.sendMail(mailOption, function (err, info) {
+            if (err) {
                 console.log(err);
-            } else{
-                console.log("mail send",info.response);
+            } else {
+                console.log("mail send", info.response);
             }
         })
 
-    } catch(error){
-        res.status(400).send({success:false,msg:error.message})
+    } catch (error) {
+        res.status(400).send({ success: false, msg: error.message })
     }
 }
 
@@ -62,7 +62,7 @@ const securePassword = async (password) => {
     }
 }
 
-const register_user = async (req,res) => {
+const register_user = async (req, res) => {
     try {
 
         const setpassword = await securePassword(req.body.password)
@@ -145,40 +145,42 @@ const update_password = async (req, res) => {
 }
 
 //forget password
-const forget_password=async(req,res)=>{
-    try{
-        const email=req.body.email
-       const userData=await User.findOne({email:email});
-       if(userData){
-       const randomString= randomstring.generate();
-      const data=await User.updateOne({email:email},{$set:{token:randomString}});
-      resetPasswordMail(userData.name,userData.email,randomString)
-      
-      res.status(200).send({success:true,msg:"please check your email"})
+const forget_password = async (req, res) => {
+    try {
+        const email = req.body.email
+        const userData = await User.findOne({ email: email });
+        if (userData) {
+            const randomString = randomstring.generate();
+            const data = await User.updateOne({ email: email }, { $set: { token: randomString } });
+            resetPasswordMail(userData.name, userData.email, randomString)
 
-       }
-       else{
-        res.ststus(400).send({success:true,msg:"email not exixt"
-        })
+            res.status(200).send({ success: true, msg: "please check your email" })
 
-       }
-        
-    } catch(error){
-        res.ststus(400).send({success:false,msg:error.message
+        }
+        else {
+            res.ststus(400).send({
+                success: true, msg: "email not exixt"
+            })
+
+        }
+
+    } catch (error) {
+        res.ststus(400).send({
+            success: false, msg: error.message
         })
     }
 
 }
 
-const home = async(req, res) => {
-   
-    try{
-       const AllUser=await User.find();
-        res.status(200).send({success:true,data:AllUser});
-    }catch(error){
-        res.status(400).send({success:false,msg:message.error});
+const home = async (req, res) => {
+
+    try {
+        const AllUser = await User.find();
+        res.status(200).send({ success: true, data: AllUser });
+    } catch (error) {
+        res.status(400).send({ success: false, msg: message.error });
     }
-    
+
 }
 module.exports = {
     register_user,

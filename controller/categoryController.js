@@ -15,9 +15,9 @@ const add_Category = async (req, res) => {
 const get_category = async () => {
     try {
         const response = await Category.find();
-        return response;
+        res.status(200).send({ success: true, msg: "get category data", data: response })
     } catch (error) {
-        res, status(400).send({ success: false, msg: "not save" })
+        res.status(400).send({ success: false, msg: "not save" })
     }
 }
 
