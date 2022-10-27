@@ -51,9 +51,22 @@ const showallcategory=async(req,res)=>{
     }
 
 }
+const latestPost=async(req,res)=>{
+    try {
+       const post=await BlogApi.aggregate([{$limit:5},{$sort:{title: -1}}]).exec(function(err,data) {
+            if(!err){
+                res.status(200).json({ status: 'success', data: data })    
+           } 
+         });
+    } catch (error) {
+        res.status(404).json({ message: error.message })
+    }
+}
+
 module.exports = ({
     allBlog,
     category,
     blogdetail,
-    showallcategory
+    showallcategory,
+    latestPost,
 })

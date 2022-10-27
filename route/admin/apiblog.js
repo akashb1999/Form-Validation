@@ -16,5 +16,6 @@ ApiRoute.get('/showallcategory',ApiBlogControlller.showallcategory);
 ApiRoute.get('/category/:_id',ApiBlogControlller.category);
 
 ApiRoute.get('/blogdetails/:slug',ApiBlogControlller.blogdetail);
+ApiRoute.get('/letest-post',ApiBlogControlller.latestPost)
 
 module.exports=ApiRoute;
