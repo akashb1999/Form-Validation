@@ -10,7 +10,11 @@ ApiRoute.use(bodyParser.urlencoded({ extended: true }));
 
 
 ApiRoute.get('/allBlog',ApiBlogControlller.allBlog);
+//view all category
+ApiRoute.get('/showallcategory',ApiBlogControlller.showallcategory);
+//view category wise post
 ApiRoute.get('/category/:_id',ApiBlogControlller.category);
+
 ApiRoute.get('/blogdetails/:slug',ApiBlogControlller.blogdetail);
 
 module.exports=ApiRoute;
