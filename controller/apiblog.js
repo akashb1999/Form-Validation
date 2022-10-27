@@ -42,7 +42,7 @@ const category = async (req, res) => {
 
 }
 
-const showallcategory=async(req,res)=>{
+const showallcategory = async (req, res) => {
     try {
         const Category = await CategoryModel.find()
         res.status(200).json({ status: 'success', data: Category })
@@ -51,15 +51,33 @@ const showallcategory=async(req,res)=>{
     }
 
 }
-const latestPost=async(req,res)=>{
+const latestPost = async (req, res) => {
     try {
-       const post=await BlogApi.aggregate([{$limit:5},{$sort:{title: -1}}]).exec(function(err,data) {
-            if(!err){
-                res.status(200).json({ status: 'success', data: data })    
-           } 
-         });
+        const post = await BlogApi.aggregate([{ $limit: 5 }, { $sort: { title: -1 } }]).exec(function (err, data) {
+            if (!err) {
+                res.status(200).json({ status: 'success', data: data })
+            }
+        });
     } catch (error) {
         res.status(404).json({ message: error.message })
+    }
+}
+
+//filter post  data
+const filetr = async (req, res) => {
+    try {
+        var search = req.body.search;
+        const filterData = await BlogApi.find(
+            { "title": { $regex: ".*" + search + ".*" } }
+        );
+        if (filterData.length > 0) {
+            return res.status(200).json({ status: true, msg: filterData });
+        } else {
+            return res.status(404).json({ status: false, msg: "data not found " });
+        }
+
+    } catch (err) {
+        return res.status(404).json({ error: err.error });
     }
 }
 
@@ -69,4 +87,5 @@ module.exports = ({
     blogdetail,
     showallcategory,
     latestPost,
+    filetr,
 })
