@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 
-const peopleSchema = mongoose.Schema({
+const employeeSchema = mongoose.Schema({
     name: {
         type: String,
         required: true
@@ -14,10 +14,10 @@ const peopleSchema = mongoose.Schema({
         type: String,
         required: true
     },
-    city: {
+    address_id: {
         type: String,
         required: true
     }
 });
 
-module.exports = mongoose.model('People', peopleSchema)
+module.exports = mongoose.model('employee', employeeSchema)

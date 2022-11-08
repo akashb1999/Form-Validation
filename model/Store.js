@@ -28,6 +28,7 @@ const storeSchema= mongoose.Schema({
        type:{type:String,required:true},
        coordinates:[] 
     },
+
    
 });
 

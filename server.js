@@ -60,9 +60,12 @@ const ApiRoute=require('./route/admin/apiblog');
 app.use('/api',ApiRoute);
 
 //admin Route
-
 const AdminRoute=require('./route/admin/HomeRoute');
 app.use('/admin',AdminRoute);
+
+//aggrigration route
+const AggrigrationRoute=require('./route/aggrigration/AggrigrateRoute');
+app.use('/api',AggrigrationRoute);
  //connect mongodb
 const dbcon = "mongodb+srv://restApiNode:IW34FcUUrSGXSPDc@cluster0.ltpgr8s.mongodb.net/RestApi"
 const port = process.env.PORT || 2000;
