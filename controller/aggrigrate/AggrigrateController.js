@@ -40,22 +40,8 @@ const getAllData = async (req, res) => {
             [
                 { 
                     $lookup: 
-                    { from: 'address', localField: 'address', foreignField: "address_id", as: 'address' } 
-                },
-                {
-                    $unwind:{
-                        path:'$address'
-                    }
-                },
-                // {
-                //     $project:{
-                //         _id:0,
-                //         __v:0,
-                //         address_id:0,
-                //         'address.createdAt':0,
-                //         'address.updatedAt':0
-                //     }
-                // }
+                    { from: 'addresses', localField: 'city', foreignField: "address_id", as: 'adds' } 
+                }
             ]
             )
             console.log(alldata);
