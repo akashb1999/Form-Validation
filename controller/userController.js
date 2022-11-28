@@ -182,6 +182,7 @@ const home = async (req, res) => {
     }
 
 }
+
 module.exports = {
     register_user,
     user_login,

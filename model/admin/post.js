@@ -28,7 +28,7 @@ const PostSchema = Schema({
     },
     category: {
         type: Schema.Types.ObjectId,
-        ref: "cat"
+        ref: "category"
     },
     createdAt: {
         type: Date,

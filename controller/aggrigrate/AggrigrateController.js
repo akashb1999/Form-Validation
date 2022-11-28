@@ -75,14 +75,13 @@ const getarticle= async(req,res)=>{
         const data=await articles.aggregate(
             [ { $match : { views:"120" } } ]
         );
-
         console.log(data);
         res.status(200).send({ success: false, msg: "data fetch successfully", data: data })
     }catch(error){
         res.status(400).send({ success: false, msg: "data not save" })
     }
-
 }
+
 module.exports = ({
     add_address,
     add_employee,
