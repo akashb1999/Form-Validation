@@ -15,7 +15,7 @@ const allBlog = async (req, res) => {
 //show blog details on perticluser post
 const blogdetail = async (req, res) => {
     try {
-        const dataresponse = await BlogApi.findOne({ slug: req.params.slug });
+        const dataresponse = await BlogApi.findOne({ id: req.params.id });
         console.log(dataresponse);
         if (!dataresponse) {
             res.status(200).json({ status: 'success', data: dataresponse });
