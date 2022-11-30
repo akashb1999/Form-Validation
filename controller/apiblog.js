@@ -12,12 +12,13 @@ const allBlog = async (req, res) => {
     }
 
 }
+
 //show blog details on perticluser post
 const blogdetail = async (req, res) => {
     try {
-        const dataresponse = await BlogApi.findOne({ id: req.params.id });
+        const dataresponse = await BlogApi.findById({ _id:req.params.id });
         console.log(dataresponse);
-        if (!dataresponse) {
+        if (dataresponse) {
             res.status(200).json({ status: 'success', data: dataresponse });
         } else {
             res.status(400).json({ status: 'failed', 'msg': "data not found" });
