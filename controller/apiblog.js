@@ -5,7 +5,7 @@ const CategoryModel = require('../model/admin/category')
 //show all blog details
 const allBlog = async (req, res) => {
     try {
-        const Blogdta = await BlogApi.find()
+        const Blogdta = await BlogApi.find({$sort:-1})
         res.status(200).json({ status: 'success', data: Blogdta })
     } catch (error) {
         res.status(404).json({ message: error.message })
