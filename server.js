@@ -21,12 +21,13 @@ app.use(session({
 }));
 app.use(flash());
 
-app.use(body_parser.json());
+
 app.use(body_parser.urlencoded({ extended: true }));
 
 app.set('view engine','ejs');
 app.set('viwes','views');
 app.use(express.static(path.join(__dirname, 'public'))); 
+app.use(body_parser.json());
 app.use(cors());
 
 
